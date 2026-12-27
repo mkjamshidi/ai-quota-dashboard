@@ -42,3 +42,8 @@ Cloudflare Workers + KV (account/zone IDs are in private deploy copy), Google Dr
   - Refills before weekly reset: `1 + floor((resetWeeklyMs - reset5hMs - 1) / 5h)` when `now < reset5h < resetWeekly`, `0` when `reset5h >= resetWeekly`, `null` when either timestamp is unknown.
   - **Math honesty:** `DEFAULT_5H_TO_WEEKLY_RATIO_PCT = null` by default because 5h% and weekly% are percentages of distinct quotas. No fabricated token counts or conversion ratios are emitted unless an evidenced ratio is supplied.
 - Unit tests (`node tests/buckets.test.js`): 6/6 passed (4w+2d expiry, nested 5h-in-weekly, partial first bucket, expiry before reset, 0%/100% edges, null reset/expiry).
+
+## Universal Bucket Coverage (v1.2.0)
+- Shared engine: `web/buckets.js` (nested/single/one-time/unknown).
+- Math honesty: `DEFAULT_5H_TO_WEEKLY_RATIO_PCT = null`.
+- Audit: `node tests/coverage.test.js` -> API 23/23 + Google 35/35 = 58/58 (100%).

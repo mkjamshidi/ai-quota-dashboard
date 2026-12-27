@@ -49,3 +49,12 @@ git am /path/to/0001-feat-v1.1.0-bucket-algorithm-tests-and-docs.patch
 node tests/buckets.test.js
 git push origin main
 ```
+
+## Apply Combined v1.1+v1.2 Patch (base `ffe989c`)
+```bash
+git checkout ffe989c
+git am 0001-feat-v1.2.0-full-bucket-coverage-58-58-tests-and-doc.patch
+node tests/buckets.test.js
+node tests/coverage.test.js
+git push origin main
+```
