@@ -1,0 +1,334 @@
+{
+  "checked_at": "2026-12-27T09:31:00-05:00",
+  "note": "مقادیر از صفحه‌های واقعی سهمیه بررسی شده‌اند. Worker به حساب‌های احراز هویت‌شده دسترسی ندارد؛ countdown و لینک منبع خودکارند و مقدارها با API رسمی یا به‌روزرسانی ایجنت/دستی تازه می‌شوند.",
+  "schema": "ai-quota-dashboard.v1",
+  "services": [
+    {
+      "checked_at": "2026-12-27T08:46:00-05:00",
+      "detail": "میزبان‌ها: claude-01، desktop-69ju3gt-golden-rocket، tshoot-vmware-virtual-platform-solar-void. سهمیه Claude/GPT در وب نمایش داده نشد.",
+      "id": "antigravity",
+      "name": "Antigravity",
+      "plan": "Google AI Pro",
+      "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage",
+      "status": "exhausted",
+      "windows": [
+        {
+          "kind": "weekly",
+          "label": "هفتگی Gemini",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T09:28:11-05:00"
+        },
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "note": "تا refresh هفتگی، محدودکننده نیست.",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T11:57:00-05:00"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T09:13:00-05:00",
+      "detail": "مخزن مشترک ChatGPT و Codex است؛ حالت‌ها و مدل‌ها از همین سهمیه مصرف می‌کنند و سهمیهٔ جداگانه‌ای برای Cloud، Local یا Review اثبات نشده است. اعتبار اضافه: ۰.",
+      "id": "codex",
+      "name": "Codex",
+      "plan": "Plus",
+      "source": "https://chatgpt.com/codex",
+      "status": "exhausted",
+      "windows": [
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T10:50:00-05:00"
+        },
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2027-01-02T20:54:00-05:00"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:29:00-05:00",
+      "detail": "Extra usage خاموش است. پس از ساعت reset پنج‌ساعته، مقدار جدید نیازمند بررسی است.",
+      "id": "gemini",
+      "name": "Gemini",
+      "plan": "Pro",
+      "source": "https://gemini.google.com/usage",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T08:47:00-05:00"
+        },
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-31T20:47:00-05:00"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:36:00-05:00",
+      "detail": "وصل و آماده استفاده است؛ Claude مقدار باقی‌مانده یا ساعت renew را نشان نمی‌دهد.",
+      "id": "claude",
+      "name": "Claude",
+      "plan": "Free",
+      "source": "https://claude.ai/new#settings/billing",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "unknown",
+          "label": "سهمیه رایگان",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T09:13:00-05:00",
+      "detail": "تنها سهمیهٔ اثبات‌شده: پنجرهٔ هفتگی رایگان؛ ۸۵٪ مصرف شده و ۱۵٪ مانده است. برای رده‌های Power/Maximum قیمت تأییدشده‌ای در این تابلو ثبت نشده است.",
+      "id": "muse",
+      "name": "Muse",
+      "plan": "Free",
+      "source": "https://muse.ai",
+      "status": "low",
+      "windows": [
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2027-01-01T10:51:00-05:00"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:39:00-05:00",
+      "detail": "مجموع موجودی ۸ اعتبار: ۵ روزانه + ۳ جایزه. اعتبار روزانه rollover ندارد.",
+      "id": "lovable",
+      "name": "Lovable",
+      "plan": "Free",
+      "source": "https://lovable.dev/settings/billing",
+      "status": "low",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "روزانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-28T00:00:00-05:00"
+        },
+        {
+          "kind": "monthly",
+          "label": "ماهانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "حدود ۵ روز پس از بررسی؛ ساعت دقیق نمایش داده نشد"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:41:00-05:00",
+      "detail": "Preview حدود یک روز دیگر تمام می‌شود و روش پرداخت ثبت نشده است.",
+      "id": "replit",
+      "name": "Replit",
+      "plan": "Core Preview",
+      "source": "https://replit.com/settings/usage",
+      "status": "low",
+      "windows": [
+        {
+          "kind": "monthly",
+          "label": "اعتبار ماهانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "انقضا: ۲۷ دسامبر ۲۰۲۶؛ ساعت دقیق نمایش داده نشد"
+        },
+        {
+          "kind": "daily",
+          "label": "Free mode",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:30:00-05:00",
+      "detail": "از اعتبار اولیه ۵ دلاری، ۱٫۰۳ دلار مصرف شده است.",
+      "id": "v0",
+      "name": "v0",
+      "plan": "Free",
+      "source": "https://v0.app/shoottshoot/settings/usage",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "one-time",
+          "label": "اعتبار یک‌باره",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "renew ندارد"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:32:00-05:00",
+      "detail": "MCP ماهانه: ۲۰ فراخوانی در دسترس.",
+      "id": "figma",
+      "name": "Figma",
+      "plan": "Free / Starter",
+      "source": "https://www.figma.com",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "AI روزانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "reset روزانه؛ ساعت دقیق نمایش داده نشد"
+        },
+        {
+          "kind": "monthly",
+          "label": "AI ماهانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "۳۱ دسامبر؛ ساعت دقیق نمایش داده نشد"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:31:00-05:00",
+      "detail": "تعداد عددی اعتبار AI نمایش داده نمی‌شود.",
+      "id": "canva",
+      "name": "Canva",
+      "plan": "Free",
+      "source": "https://www.canva.com/settings/billing-and-teams",
+      "status": "ready",
+      "windows": [
+        {
+          "kind": "monthly",
+          "label": "AI ماهانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "۳۱ دسامبر؛ ساعت دقیق نمایش داده نشد"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:30:00-05:00",
+      "detail": "اوج روز گذشته Gemini 3.1 Flash Lite: ‏6/15 RPM، ‏6.45K/250K TPM، ‏6/500 RPD.",
+      "id": "ai-studio",
+      "name": "Google AI Studio",
+      "plan": "Free",
+      "source": "https://aistudio.google.com/usage",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "minute",
+          "label": "دقیقه‌ای",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "RPM/TPM هر دقیقه"
+        },
+        {
+          "kind": "daily",
+          "label": "روزانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "RPD روزانه؛ ساعت reset نمایش داده نشد"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:31:00-05:00",
+      "detail": "موجودی پرداختی $0.00 است.",
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "plan": "Free / PAYG",
+      "source": "https://openrouter.ai/settings/credits",
+      "status": "low",
+      "windows": [
+        {
+          "kind": "minute",
+          "label": "مدل رایگان دقیقه‌ای",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null
+        },
+        {
+          "kind": "daily",
+          "label": "مدل رایگان روزانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T19:00:00-05:00"
+        }
+      ]
+    },
+    {
+      "checked_at": "2026-12-27T08:41:00-05:00",
+      "detail": "reset در ۲۸ دسامبر ۰۰:۰۰ UTC. این داشبورد از D1 استفاده نمی‌کند.",
+      "id": "d1",
+      "name": "Cloudflare D1",
+      "plan": "Free",
+      "source": "https://dash.cloudflare.com/",
+      "status": "exhausted",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "سهمیه روزانه",
+          "percent": null,
+          "remaining": null,
+          "reset_at": "2026-12-27T19:00:00-05:00"
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "plan": "Free",
+      "checked_at": "2026-12-27T09:31:00-05:00",
+      "status": "ready",
+      "detail": "پیشنهادهای درون‌خطی ۲٪ و اعتبار شامل‌شده ۹٪ مصرف شده است. دورهٔ صورتحساب ۱ تا ۳۱ دسامبر ۲۰۲۶ است، اما زمان reset صریحاً نمایش داده نشده.",
+      "source": "https://github.com/settings/copilot/features",
+      "windows": [
+        {
+          "kind": "monthly",
+          "label": "پیشنهاد درون‌خطی",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "زمان renew نامشخص"
+        },
+        {
+          "kind": "monthly",
+          "label": "اعتبار شامل‌شده",
+          "percent": null,
+          "remaining": null,
+          "reset_at": null,
+          "reset_text": "زمان renew نامشخص"
+        }
+      ]
+    }
+  ],
+  "timezone": "America/New_York"
+}

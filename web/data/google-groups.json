@@ -1,0 +1,465 @@
+{
+  "groups": [
+    {
+      "title": "باقی‌ماندهٔ زنده",
+      "note": "عدد واقعیِ بررسی‌شده",
+      "source": "https://gemini.google.com/usage",
+      "sourceLabel": "منبع Gemini",
+      "items": [
+        {
+          "icon": "google-one",
+          "name": "Google One Storage",
+          "label": "فضا",
+          "value": "۳۵٫۷GB مصرف از 5TB",
+          "fillClass": "green",
+          "style": "width:99.3%",
+          "pctText": "۹۹٫۳٪",
+          "resetAt": null,
+          "endText": "renew دوره‌ای ندارد",
+          "source": "https://support.google.com/photos/answer/9284827"
+        },
+        {
+          "icon": "gemini",
+          "name": "Gemini",
+          "label": "۵ ساعته",
+          "value": "۰٪ مصرف",
+          "fillClass": "green",
+          "style": "width:100%",
+          "pctText": "۱۰۰٪",
+          "resetAt": null,
+          "endText": "زمان renew ثبت نشده",
+          "source": "https://gemini.google.com/usage"
+        },
+        {
+          "icon": "gemini",
+          "name": "Gemini",
+          "label": "هفتگی",
+          "value": "۰٪ مصرف",
+          "fillClass": "green",
+          "style": "width:100%",
+          "pctText": "۱۰۰٪",
+          "resetAt": "2027-01-03T16:59:00-05:00",
+          "endText": "۷ روز و ۷ ساعت دیگر · ۱۳ دی، ۱۶:۵۹",
+          "source": "https://gemini.google.com/usage"
+        },
+        {
+          "icon": "google-flow",
+          "name": "Google Flow",
+          "label": "اعتبار ماهانه",
+          "value": "۱٬۰۵۰ اعتبار مانده · سقف ۱٬۰۰۰/ماه",
+          "fillClass": "green",
+          "style": "width:100%",
+          "pctText": "۱۰۵٪",
+          "resetAt": "2027-01-24T23:52:00-05:00",
+          "endText": "۲۸ روز و ۱۴ ساعت دیگر · ۴ بهمن، ۲۳:۵۲",
+          "source": "https://labs.google/flow/privacy"
+        }
+      ]
+    },
+    {
+      "title": "سقف عددی · باقی‌مانده نامشخص",
+      "note": "فقط سقف اشتراک معلوم است؛ مصرف فعلی خوانده نشده",
+      "source": "http://one.google.com/about/ai-premium/?hl=en",
+      "sourceLabel": "منبع Google One",
+      "items": [
+        {
+          "icon": "google-one",
+          "name": "Family sharing",
+          "label": "اعضا",
+          "value": "تا ۵ عضو",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "http://one.google.com/about/ai-premium/?hl=en"
+        },
+        {
+          "icon": "gemini",
+          "name": "Gemini context",
+          "label": "زمینه",
+          "value": "۱M توکن",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "http://one.google.com/about/ai-premium/?hl=en"
+        },
+        {
+          "icon": "google-flow",
+          "name": "Flow Music",
+          "label": "ماهانه",
+          "value": "۳٬۰۰۰ اعتبار/ماه",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "http://one.google.com/about/ai-premium/?hl=en"
+        },
+        {
+          "icon": "google-cloud",
+          "name": "Google Cloud credits",
+          "label": "ماهانه",
+          "value": "$40/ماه",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://developers.google.com/profile/help/benefits"
+        },
+        {
+          "icon": "jules",
+          "name": "Jules tasks",
+          "label": "روزانه",
+          "value": "۱۰۰ تسک/روز",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص · پنجرهٔ چرخان ۲۴ساعته",
+          "source": "https://jules.google/docs/usage-limits"
+        },
+        {
+          "icon": "jules",
+          "name": "Jules concurrent",
+          "label": "هم‌زمان",
+          "value": "۱۵ تسک هم‌زمان",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://jules.google/docs/usage-limits"
+        }
+      ]
+    },
+    {
+      "title": "NotebookLM · سقف عددی",
+      "note": "باقی‌ماندهٔ هر سقف نامشخص است",
+      "source": "https://notebook.google.com/",
+      "sourceLabel": "منبع NotebookLM",
+      "items": [
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · دفترها",
+          "label": "کل",
+          "value": "۵۰۰ دفتر",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · منابع هر دفتر",
+          "label": "هر دفتر",
+          "value": "۳۰۰ منبع",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · گفت‌وگو",
+          "label": "روزانه",
+          "value": "۵۰۰/روز",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Audio Overview",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Video Overview",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Reports",
+          "label": "سقف",
+          "value": "۱۰۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Flashcards",
+          "label": "سقف",
+          "value": "۱۰۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Quizzes",
+          "label": "سقف",
+          "value": "۱۰۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Infographics",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Slide decks",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Shared notebooks",
+          "label": "اشتراکی",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Deep Research",
+          "label": "ماهانه",
+          "value": "۵۰/ماه",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Styles",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Personas",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        },
+        {
+          "icon": "notebooklm",
+          "name": "NotebookLM · Data tables",
+          "label": "سقف",
+          "value": "۵۰",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://notebook.google.com/"
+        }
+      ]
+    },
+    {
+      "title": "Antigravity · سقف عددی",
+      "note": "باقی‌ماندهٔ زنده در این صفحه ثبت نشده",
+      "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage",
+      "sourceLabel": "منبع Antigravity",
+      "items": [
+        {
+          "icon": "antigravity",
+          "name": "Antigravity · Gemini models",
+          "label": "۵ ساعته",
+          "value": "سقف پنجرهٔ ۵ساعته",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage"
+        },
+        {
+          "icon": "antigravity",
+          "name": "Antigravity · Gemini models",
+          "label": "هفتگی",
+          "value": "سقف هفتگی",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage"
+        },
+        {
+          "icon": "antigravity",
+          "name": "Antigravity · Claude/GPT models",
+          "label": "۵ ساعته",
+          "value": "سقف پنجرهٔ ۵ساعته",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage"
+        },
+        {
+          "icon": "antigravity",
+          "name": "Antigravity · Claude/GPT models",
+          "label": "هفتگی",
+          "value": "سقف هفتگی",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage"
+        },
+        {
+          "icon": "antigravity",
+          "name": "Antigravity AI credits",
+          "label": "ماهانه",
+          "value": "۱٬۰۰۰ اعتبار/ماه",
+          "fillClass": "unknown",
+          "style": "width:100%",
+          "pctText": "سقف",
+          "resetAt": null,
+          "endText": "باقی‌مانده نامشخص",
+          "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage"
+        }
+      ]
+    },
+    {
+      "title": "دسترسی گسترده · بدون سقف عددی اعلام‌شده",
+      "note": "مزیت فعال است، اما عدد باقی‌مانده/renew ندارد",
+      "source": "https://gemini.google/subscriptions/",
+      "sourceLabel": "منبع اشتراک Gemini",
+      "items": [
+        {
+          "icon": "gemini",
+          "name": "Deep Research",
+          "label": "دسترسی",
+          "value": "گسترده",
+          "fillClass": "expanded",
+          "style": "width:100%",
+          "pctText": "گسترده",
+          "resetAt": null,
+          "endText": "سقف عددی اعلام نشده",
+          "source": "https://gemini.google/subscriptions/"
+        },
+        {
+          "icon": "gmail",
+          "name": "Gemini در Gmail / Docs / Vids",
+          "label": "دسترسی",
+          "value": "گسترده",
+          "fillClass": "expanded",
+          "style": "width:100%",
+          "pctText": "گسترده",
+          "resetAt": null,
+          "endText": "سقف عددی اعلام نشده",
+          "source": "https://gemini.google/subscriptions/"
+        },
+        {
+          "icon": "google-meet",
+          "name": "Meet notes",
+          "label": "دسترسی",
+          "value": "گسترده",
+          "fillClass": "expanded",
+          "style": "width:100%",
+          "pctText": "گسترده",
+          "resetAt": null,
+          "endText": "سقف عددی اعلام نشده",
+          "source": "https://gemini.google/subscriptions/"
+        },
+        {
+          "icon": "google-photos",
+          "name": "Google Photos AI",
+          "label": "دسترسی",
+          "value": "گسترده",
+          "fillClass": "expanded",
+          "style": "width:100%",
+          "pctText": "گسترده",
+          "resetAt": null,
+          "endText": "سقف عددی اعلام نشده",
+          "source": "https://gemini.google/subscriptions/"
+        },
+        {
+          "icon": "google-flow",
+          "name": "Flow / Veo / Whisk",
+          "label": "دسترسی",
+          "value": "گسترده",
+          "fillClass": "expanded",
+          "style": "width:100%",
+          "pctText": "گسترده",
+          "resetAt": null,
+          "endText": "سقف عددی اعلام نشده",
+          "source": "https://gemini.google/subscriptions/"
+        }
+      ]
+    }
+  ],
+  "total": 35
+}
