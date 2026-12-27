@@ -5,9 +5,11 @@
     root.QuotaBuckets = factory();
   }
 })(typeof self !== 'undefined' ? self : this, function () {
+  const MIN = 60 * 1000;
   const HOUR = 3600 * 1000;
   const DAY = 24 * HOUR;
   const WINDOW_MS = {
+    minute: MIN,
     '5h': 5 * HOUR,
     daily: DAY,
     weekly: 7 * DAY,
@@ -15,8 +17,18 @@
   };
 
   /**
-   * Configurable conversion ratio: how many percentage points of the WEEKLY quota
-   * correspond to 1 full 5-hour quota bucket.
+   * Nesting hierarchy (inner -> outer). Only used when a service actually provides both windows.
+   */
+  const NEST_PAIRS = [
+    ['minute', 'daily'],
+    ['5h', 'weekly'],
+    ['daily', 'monthly'],
+    ['weekly', 'monthly']
+  ];
+
+  /**
+   * Configurable conversion ratio: how many percentage points of the outer quota
+   * correspond to 1 full inner quota bucket.
    * DEFAULT = null (HONEST UNKNOWN — no evidenced ratio exists in repo/API data).
    * Do NOT fabricate a ratio from percentages alone.
    */
@@ -54,6 +66,40 @@
   function computeBuckets(opts) {
     const nowMs = toMs(opts.now) ?? Date.now();
     const windowKind = opts.windowKind;
+    if (windowKind === 'one-time' || windowKind === 'unknown') {
+      const pct = opts.remainingPercent == null ? null : Math.max(0, Math.min(100, Number(opts.remainingPercent)));
+      return {
+        windowKind,
+        windowMs: null,
+        now: new Date(nowMs).toISOString(),
+        resetAt: toMs(opts.resetAt) != null ? new Date(toMs(opts.resetAt)).toISOString() : null,
+        validUntil: toMs(opts.validUntil) != null ? new Date(toMs(opts.validUntil)).toISOString() : null,
+        remainingPercent: pct,
+        exhausted: pct === 0,
+        full: pct === 100,
+        resetUnknown: true,
+        expiryUnknown: toMs(opts.validUntil) == null,
+        expired: false,
+        resetPassed: false,
+        expiryBeforeReset: false,
+        noRenew: windowKind === 'one-time',
+        currentBucket: {
+          index: 0,
+          kind: windowKind,
+          isPartial: null,
+          start: new Date(nowMs).toISOString(),
+          end: toMs(opts.validUntil) != null ? new Date(toMs(opts.validUntil)).toISOString() : null,
+          durationMs: null,
+          remainingPercent: pct
+        },
+        buckets: [],
+        fullCount: windowKind === 'one-time' ? (pct > 0 ? 1 : 0) : null,
+        partialCount: null,
+        partialDurationMs: 0,
+        refillsBeforeExpiry: windowKind === 'one-time' ? 0 : null
+      };
+    }
+
     const windowMs = WINDOW_MS[windowKind];
     if (!windowMs) throw new Error('Unsupported windowKind: ' + windowKind);
 
@@ -75,6 +121,7 @@
       expired: false,
       resetPassed: resetMs != null && resetMs <= nowMs,
       expiryBeforeReset: false,
+      noRenew: false,
       currentBucket: null,
       buckets: [],
       fullCount: null,
@@ -91,7 +138,6 @@
       return result;
     }
 
-    // Case A: Both reset and expiry are unknown
     if (resetMs == null && expiryMs == null) {
       result.currentBucket = {
         index: 0,
@@ -105,7 +151,6 @@
       return result;
     }
 
-    // Case B: resetAt unknown, validUntil known -> partition directly from now to validUntil
     if (resetMs == null && expiryMs != null) {
       const span = expiryMs - nowMs;
       const full = Math.floor(span / windowMs);
@@ -141,7 +186,6 @@
       return result;
     }
 
-    // Case C: resetAt known & in future, validUntil unknown
     if (resetMs != null && expiryMs == null) {
       if (resetMs <= nowMs) {
         result.currentBucket = {
@@ -170,9 +214,7 @@
       return result;
     }
 
-    // Case D: Both resetAt and validUntil known
     if (resetMs <= nowMs) {
-      // Reset already passed; partition remaining horizon from now to validUntil
       return computeBuckets({
         now: result.now,
         windowKind,
@@ -183,7 +225,6 @@
     }
 
     if (expiryMs < resetMs) {
-      // Expiry arrives BEFORE next reset
       const dur = expiryMs - nowMs;
       const isPartial = dur < windowMs;
       result.expiryBeforeReset = true;
@@ -205,7 +246,6 @@
       return result;
     }
 
-    // Normal case: now < resetMs <= expiryMs
     const firstDur = resetMs - nowMs;
     const firstPartial = firstDur < windowMs;
     result.currentBucket = {
@@ -224,7 +264,6 @@
     let partialDurationMs = firstPartial ? firstDur : 0;
     let refillsBeforeExpiry = 0;
 
-    // Count reset boundary at resetMs if strictly before expiryMs
     if (resetMs < expiryMs) {
       refillsBeforeExpiry += 1;
       const tailSpan = expiryMs - resetMs;
@@ -267,90 +306,261 @@
     return result;
   }
 
-  /**
-   * Nested 5-hour buckets inside the current weekly bucket (plus optional expiry bound).
-   * Enforces strict math honesty: never invents a 5h-to-weekly conversion ratio.
-   */
-  function computeNested5hInWeekly(opts) {
+  function computeNested(opts) {
     const nowMs = toMs(opts.now) ?? Date.now();
-    const w5Ms = WINDOW_MS['5h'];
-    const r5Ms = toMs(opts.reset5hAt);
-    const rwMs = toMs(opts.resetWeeklyAt);
+    const innerKind = opts.innerKind || '5h';
+    const outerKind = opts.outerKind || 'weekly';
+    const innerMs = WINDOW_MS[innerKind];
+    const rInMs = toMs(opts.resetInnerAt);
+    const rOutMs = toMs(opts.resetOuterAt);
     const expMs = toMs(opts.validUntil);
-    const pct5 = opts.fiveHourPercent == null ? null : Math.max(0, Math.min(100, Number(opts.fiveHourPercent)));
-    const pctW = opts.weeklyPercent == null ? null : Math.max(0, Math.min(100, Number(opts.weeklyPercent)));
+    const pctIn = opts.innerPercent == null ? null : Math.max(0, Math.min(100, Number(opts.innerPercent)));
+    const pctOut = opts.outerPercent == null ? null : Math.max(0, Math.min(100, Number(opts.outerPercent)));
     const ratioPct = opts.ratioPct === undefined ? DEFAULT_5H_TO_WEEKLY_RATIO_PCT : opts.ratioPct;
 
-    // Effective end for nested 5h buckets inside the weekly bucket
     let effectiveEndMs = null;
-    if (rwMs != null && expMs != null) effectiveEndMs = Math.min(rwMs, expMs);
-    else if (rwMs != null) effectiveEndMs = rwMs;
+    if (rOutMs != null && expMs != null) effectiveEndMs = Math.min(rOutMs, expMs);
+    else if (rOutMs != null) effectiveEndMs = rOutMs;
     else if (expMs != null) effectiveEndMs = expMs;
 
     const nested = computeBuckets({
       now: new Date(nowMs).toISOString(),
-      windowKind: '5h',
-      resetAt: r5Ms != null ? new Date(r5Ms).toISOString() : null,
+      windowKind: innerKind,
+      resetAt: rInMs != null ? new Date(rInMs).toISOString() : null,
       validUntil: effectiveEndMs != null ? new Date(effectiveEndMs).toISOString() : null,
-      remainingPercent: pct5
+      remainingPercent: pctIn
     });
 
-    const untilExpiry5h = expMs != null ? computeBuckets({
+    const untilExpiryInner = expMs != null ? computeBuckets({
       now: new Date(nowMs).toISOString(),
-      windowKind: '5h',
-      resetAt: r5Ms != null ? new Date(r5Ms).toISOString() : null,
+      windowKind: innerKind,
+      resetAt: rInMs != null ? new Date(rInMs).toISOString() : null,
       validUntil: new Date(expMs).toISOString(),
-      remainingPercent: pct5
+      remainingPercent: pctIn
     }) : null;
 
-    // Honest refills count strictly before weekly reset
-    let refillsBeforeWeeklyReset = null;
-    if (r5Ms != null && rwMs != null) {
-      if (r5Ms <= nowMs) {
-        refillsBeforeWeeklyReset = null;
-      } else if (r5Ms >= rwMs) {
-        refillsBeforeWeeklyReset = 0;
+    let refillsBeforeOuterReset = null;
+    if (rInMs != null && rOutMs != null && innerMs) {
+      if (rInMs <= nowMs) {
+        refillsBeforeOuterReset = null;
+      } else if (rInMs >= rOutMs) {
+        refillsBeforeOuterReset = 0;
       } else {
-        refillsBeforeWeeklyReset = 1 + Math.floor((rwMs - r5Ms - 1) / w5Ms);
+        refillsBeforeOuterReset = 1 + Math.floor((rOutMs - rInMs - 1) / innerMs);
       }
     }
 
-    // Conversion honesty: ONLY compute session count if an evidenced ratioPct is supplied
     const conversionKnown = typeof ratioPct === 'number' && ratioPct > 0;
-    const fullSessionsFromQuota = (conversionKnown && pctW != null)
-      ? Math.floor(pctW / ratioPct)
+    const fullSessionsFromQuota = (conversionKnown && pctOut != null)
+      ? Math.floor(pctOut / ratioPct)
       : null;
-    const canEmptyIn3Sessions = (conversionKnown && pctW != null)
-      ? pctW <= 3 * ratioPct
+    const canEmptyIn3Sessions = (conversionKnown && pctOut != null)
+      ? pctOut <= 3 * ratioPct
       : null;
 
     return {
-      weeklyPercent: pctW,
-      fiveHourPercent: pct5,
-      weeklyResetAt: rwMs != null ? new Date(rwMs).toISOString() : null,
-      fiveHourResetAt: r5Ms != null ? new Date(r5Ms).toISOString() : null,
+      innerKind,
+      outerKind,
+      outerPercent: pctOut,
+      innerPercent: pctIn,
+      outerResetAt: rOutMs != null ? new Date(rOutMs).toISOString() : null,
+      innerResetAt: rInMs != null ? new Date(rInMs).toISOString() : null,
       validUntil: expMs != null ? new Date(expMs).toISOString() : null,
-      nested5hBuckets: nested.buckets,
+      nestedInnerBuckets: nested.buckets,
       nestedFullCount: nested.fullCount,
       nestedPartialCount: nested.partialCount,
       nestedPartialDurationMs: nested.partialDurationMs,
-      refillsBeforeWeeklyReset,
-      refillsBeforeExpiry: untilExpiry5h ? untilExpiry5h.refillsBeforeExpiry : null,
+      refillsBeforeOuterReset,
+      refillsBeforeExpiry: untilExpiryInner ? untilExpiryInner.refillsBeforeExpiry : null,
       conversionKnown,
       ratioPctUsed: conversionKnown ? ratioPct : null,
       fullSessionsFromQuota,
       canEmptyIn3Sessions,
       formulaNote: conversionKnown
-        ? `نسبت تبدیل تنظیم‌شده: هر پنجره کامل ۵ ساعته = ${ratioPct}٪ از سهمیه هفتگی`
-        : 'نسبت تبدیل سهمیه ۵ ساعته به هفتگی از روی درصد به‌تنهایی قابل محاسبه نیست (ثابت قابل تنظیم: null).'
+        ? `نسبت تبدیل تنظیم‌شده: هر پنجره کامل ${innerKind} = ${ratioPct}٪ از سهمیه ${outerKind}`
+        : `نسبت تبدیل ${innerKind} به ${outerKind} از روی درصد به‌تنهایی قابل محاسبه نیست (ثابت: null).`
+    };
+  }
+
+  /**
+   * Backwards-compatible helper for 5h nested inside weekly (v1.1.0 tests).
+   */
+  function computeNested5hInWeekly(opts) {
+    const r = computeNested({
+      now: opts.now,
+      innerKind: '5h',
+      outerKind: 'weekly',
+      resetInnerAt: opts.reset5hAt,
+      resetOuterAt: opts.resetWeeklyAt,
+      validUntil: opts.validUntil,
+      innerPercent: opts.fiveHourPercent,
+      outerPercent: opts.weeklyPercent,
+      ratioPct: opts.ratioPct
+    });
+    return {
+      weeklyPercent: r.outerPercent,
+      fiveHourPercent: r.innerPercent,
+      weeklyResetAt: r.outerResetAt,
+      fiveHourResetAt: r.innerResetAt,
+      validUntil: r.validUntil,
+      nested5hBuckets: r.nestedInnerBuckets,
+      nestedFullCount: r.nestedFullCount,
+      nestedPartialCount: r.nestedPartialCount,
+      nestedPartialDurationMs: r.nestedPartialDurationMs,
+      refillsBeforeWeeklyReset: r.refillsBeforeOuterReset,
+      refillsBeforeExpiry: r.refillsBeforeExpiry,
+      conversionKnown: r.conversionKnown,
+      ratioPctUsed: r.ratioPctUsed,
+      fullSessionsFromQuota: r.fullSessionsFromQuota,
+      canEmptyIn3Sessions: r.canEmptyIn3Sessions,
+      formulaNote: r.formulaNote
+    };
+  }
+
+  /**
+   * Build a universal bucket model for EVERY window in a service.
+   * Zero omissions guaranteed: every window gets a bucketType in {nested, single, one-time, unknown}.
+   */
+  function buildServiceBucketModels(service, nowIso) {
+    const now = nowIso || new Date().toISOString();
+    const windows = service.windows || [];
+    const byKind = new Map();
+    windows.forEach(w => {
+      if (!byKind.has(w.kind)) byKind.set(w.kind, w);
+    });
+
+    // Identify nesting pairs present on this service
+    const nestedOuterKinds = new Set();
+    const nestedInnerKinds = new Set();
+    const pairForKind = new Map();
+    for (const [innerK, outerK] of NEST_PAIRS) {
+      if (byKind.has(innerK) && byKind.has(outerK)) {
+        nestedInnerKinds.add(innerK);
+        nestedOuterKinds.add(outerK);
+        pairForKind.set(outerK, [byKind.get(innerK), byKind.get(outerK)]);
+        pairForKind.set(innerK, [byKind.get(innerK), byKind.get(outerK)]);
+      }
+    }
+
+    return windows.map((w, idx) => {
+      const kind = w.kind || 'unknown';
+      const hasReset = !!w.reset_at;
+      const hasExpiry = !!service.valid_until;
+      let bucketType = 'single';
+      let nestedInfo = null;
+
+      if (kind === 'one-time') {
+        bucketType = 'one-time';
+      } else if (kind === 'unknown' || (w.percent == null && !hasReset && !pairForKind.has(kind))) {
+        bucketType = 'unknown';
+      } else if (pairForKind.has(kind)) {
+        bucketType = 'nested';
+        const [inW, outW] = pairForKind.get(kind);
+        nestedInfo = computeNested({
+          now,
+          innerKind: inW.kind,
+          outerKind: outW.kind,
+          resetInnerAt: inW.reset_at || null,
+          resetOuterAt: outW.reset_at || null,
+          validUntil: service.valid_until || null,
+          innerPercent: inW.percent,
+          outerPercent: outW.percent
+        });
+      }
+
+      const single = computeBuckets({
+        now,
+        windowKind: (WINDOW_MS[kind] || kind === 'one-time' || kind === 'unknown') ? kind : 'unknown',
+        resetAt: w.reset_at || null,
+        validUntil: service.valid_until || null,
+        remainingPercent: w.percent
+      });
+
+      return {
+        serviceId: service.id,
+        serviceName: service.name,
+        windowIndex: idx,
+        windowKind: kind,
+        windowLabel: w.label || kind,
+        bucketType,
+        percent: w.percent == null ? null : w.percent,
+        remainingText: w.remaining || (w.percent == null ? 'نامشخص' : `${w.percent}%`),
+        resetAt: w.reset_at || null,
+        resetText: w.reset_text || null,
+        validUntil: service.valid_until || null,
+        refillKnown: hasReset,
+        expiryKnown: hasExpiry,
+        isOuter: nestedOuterKinds.has(kind),
+        isInner: nestedInnerKinds.has(kind),
+        single,
+        nestedInfo
+      };
+    });
+  }
+
+  /**
+   * Build a universal bucket model for each of the 35 Google detail items.
+   */
+  function buildGoogleItemBucketModel(item, groupTitle, nowIso) {
+    const now = nowIso || new Date().toISOString();
+    const fill = item.fillClass || 'unknown';
+    const isExpanded = fill === 'expanded';
+    const isLive = !isExpanded && fill !== 'unknown';
+    const labelStr = (item.label || '').trim();
+    let kind = 'unknown';
+    if (labelStr.includes('۵') || labelStr.includes('5')) kind = '5h';
+    else if (labelStr.includes('روزانه')) kind = 'daily';
+    else if (labelStr.includes('هفتگی')) kind = 'weekly';
+    else if (labelStr.includes('ماهانه')) kind = 'monthly';
+    else if (labelStr.includes('فضا')) kind = 'one-time';
+
+    let pct = null;
+    if (item.style && /width:([0-9.]+)%/.test(item.style) && isLive) {
+      pct = parseFloat(RegExp.$1);
+    }
+
+    const bucketType = isLive
+      ? (kind === 'one-time' ? 'one-time' : 'single')
+      : 'unknown';
+
+    const hasReset = !!item.resetAt;
+    const single = computeBuckets({
+      now,
+      windowKind: (WINDOW_MS[kind] || kind === 'one-time') ? kind : 'unknown',
+      resetAt: item.resetAt || null,
+      validUntil: null,
+      remainingPercent: pct
+    });
+
+    return {
+      groupTitle: groupTitle || '',
+      serviceId: 'google-detail',
+      serviceName: item.name,
+      windowKind: kind,
+      windowLabel: item.label || kind,
+      bucketType,
+      fillClass: fill,
+      percent: pct,
+      pctText: item.pctText || '؟',
+      valueText: item.value || '',
+      resetAt: item.resetAt || null,
+      resetText: item.endText || 'نامشخص',
+      refillKnown: hasReset,
+      expiryKnown: false,
+      single,
+      isExpanded
     };
   }
 
   return {
     WINDOW_MS,
+    NEST_PAIRS,
     DEFAULT_5H_TO_WEEKLY_RATIO_PCT,
     formatDurationFa,
     computeBuckets,
-    computeNested5hInWeekly
+    computeNested,
+    computeNested5hInWeekly,
+    buildServiceBucketModels,
+    buildGoogleItemBucketModel
   };
 });
