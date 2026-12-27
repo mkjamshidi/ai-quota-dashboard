@@ -1,0 +1,311 @@
+{
+  "checked_at": "2026-01-01T00:00:00-05:00",
+  "note": "Sample data only. Live personal quota values are stored in Cloudflare KV and are not committed.",
+  "schema": "ai-quota-dashboard.v1",
+  "services": [
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "antigravity",
+      "name": "Antigravity",
+      "plan": "Google AI Pro",
+      "source": "https://antigravity.google.com/remote?settingsOpen=true&settingsScreen=Usage",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "weekly",
+          "label": "هفتگی Gemini",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "codex",
+      "name": "Codex",
+      "plan": "Plus",
+      "source": "https://chatgpt.com/codex",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "gemini",
+      "name": "Gemini",
+      "plan": "Pro",
+      "source": "https://gemini.google.com/usage",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "5h",
+          "label": "پنج‌ساعته",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "claude",
+      "name": "Claude",
+      "plan": "Free",
+      "source": "https://claude.ai/new#settings/billing",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "unknown",
+          "label": "سهمیه رایگان",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "muse",
+      "name": "Muse",
+      "plan": "Free",
+      "source": "https://muse.ai",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "weekly",
+          "label": "هفتگی",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "lovable",
+      "name": "Lovable",
+      "plan": "Free",
+      "source": "https://lovable.dev/settings/billing",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "روزانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "monthly",
+          "label": "ماهانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "replit",
+      "name": "Replit",
+      "plan": "Core Preview",
+      "source": "https://replit.com/settings/usage",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "monthly",
+          "label": "اعتبار ماهانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "daily",
+          "label": "Free mode",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "v0",
+      "name": "v0",
+      "plan": "Free",
+      "source": "https://v0.app/",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "one-time",
+          "label": "اعتبار یک‌باره",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "figma",
+      "name": "Figma",
+      "plan": "Free / Starter",
+      "source": "https://www.figma.com",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "AI روزانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "monthly",
+          "label": "AI ماهانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "canva",
+      "name": "Canva",
+      "plan": "Free",
+      "source": "https://www.canva.com/settings/billing-and-teams",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "monthly",
+          "label": "AI ماهانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "ai-studio",
+      "name": "Google AI Studio",
+      "plan": "Free",
+      "source": "https://aistudio.google.com/usage",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "minute",
+          "label": "دقیقه‌ای",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "daily",
+          "label": "روزانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "plan": "Free / PAYG",
+      "source": "https://openrouter.ai/settings/credits",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "minute",
+          "label": "مدل رایگان دقیقه‌ای",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        },
+        {
+          "kind": "daily",
+          "label": "مدل رایگان روزانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "account": "sample",
+      "checked_at": "2026-01-01T00:00:00-05:00",
+      "detail": "Sample service entry.",
+      "id": "d1",
+      "name": "Cloudflare D1",
+      "plan": "Free",
+      "source": "https://dash.cloudflare.com/",
+      "status": "unknown",
+      "windows": [
+        {
+          "kind": "daily",
+          "label": "سهمیه روزانه",
+          "percent": null,
+          "remaining": "unknown",
+          "reset_at": null
+        }
+      ]
+    }
+  ],
+  "timezone": "America/New_York"
+}
