@@ -31,3 +31,14 @@ Agent checks each service's real usage page (authenticated browser) → writes v
 
 ## External services (no secrets here)
 Cloudflare Workers + KV (account/zone IDs are in private deploy copy), Google Drive (APK), GitHub repo above. `UPDATE_TOKEN` value lives only as Worker secret + owner's local secret file — never commit it.
+
+## Bucket & Threshold Algorithm (v1.1.0)
+- Shared zero-dependency module: `web/buckets.js` (also bundled in APK `assets/www/buckets.js`).
+- Inputs: `now`, `windowKind` (`5h` | `daily` | `weekly` | `monthly`), `resetAt`, `validUntil`, `remainingPercent`.
+- Outputs: `fullCount` + at most 1 partial bucket (`partialDurationMs`) with exact ISO `[start, end]` timestamps, `refillsBeforeExpiry`, and nested `5h`-in-`weekly` count (`refillsBeforeWeeklyReset`).
+- Formulas:
+  - `windowMs`: `5h=18,000,000ms`, `daily=86,400,000ms`, `weekly=604,800,000ms`, `monthly=2,592,000,000ms`.
+  - Normal case (`now < resetAt <= validUntil`): first bucket = `[now, resetAt]` (partial if `< windowMs`), tail = `validUntil - resetAt` partitioned into `floor(tail / windowMs)` full buckets + optional partial tail `tail % windowMs`.
+  - Refills before weekly reset: `1 + floor((resetWeeklyMs - reset5hMs - 1) / 5h)` when `now < reset5h < resetWeekly`, `0` when `reset5h >= resetWeekly`, `null` when either timestamp is unknown.
+  - **Math honesty:** `DEFAULT_5H_TO_WEEKLY_RATIO_PCT = null` by default because 5h% and weekly% are percentages of distinct quotas. No fabricated token counts or conversion ratios are emitted unless an evidenced ratio is supplied.
+- Unit tests (`node tests/buckets.test.js`): 6/6 passed (4w+2d expiry, nested 5h-in-weekly, partial first bucket, expiry before reset, 0%/100% edges, null reset/expiry).

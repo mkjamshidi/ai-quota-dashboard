@@ -39,3 +39,13 @@ Check the dashboard itself before starting. At last check: Gemini ready, Claude 
 - Never embed authenticated session cookies in the Worker/APK.
 - Do not fabricate remaining/reset values; unknown stays unknown.
 - Update STATUS.md/HANDOFF.md and commit/push before reporting done.
+
+## Apply v1.1.0 Patch (if pushing from local machine)
+```bash
+git clone https://github.com/mkjamshidi/ai-quota-dashboard.git
+cd ai-quota-dashboard
+git checkout ffe989c
+git am /path/to/0001-feat-v1.1.0-bucket-algorithm-tests-and-docs.patch
+node tests/buckets.test.js
+git push origin main
+```
