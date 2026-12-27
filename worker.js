@@ -25,7 +25,7 @@ async function timingSafeEqual(a, b) {
 
 const manifest = {name:"تابلو سهمیه ارتش هوش مصنوعی",short_name:"سهمیه‌ها",lang:"fa",dir:"rtl",start_url:"/",scope:"/",display:"standalone",background_color:"#10131a",theme_color:"#10131a",icons:[{src:"/icon.svg",sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#10131a"/><rect x="64" y="104" width="384" height="64" rx="32" fill="#263044"/><rect x="64" y="104" width="330" height="64" rx="32" fill="#22c55e"/><rect x="64" y="224" width="384" height="64" rx="32" fill="#263044"/><rect x="64" y="224" width="210" height="64" rx="32" fill="#ffc93c"/><rect x="64" y="344" width="384" height="64" rx="32" fill="#263044"/><rect x="64" y="344" width="96" height="64" rx="32" fill="#e8402a"/></svg>`;
-const sw = `const C='quota-v10-homa';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/google','/others','/icon.svg','/manifest.webmanifest',...Object.keys(ICONS).map(id=>'/icons/'+id)])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.pathname.startsWith('/api/'))return;e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request)||caches.match('/')))});`;
+const sw = `const C='quota-v11-copilot';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/google','/others','/icon.svg','/manifest.webmanifest',...Object.keys(ICONS).map(id=>'/icons/'+id)])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.pathname.startsWith('/api/'))return;e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request)||caches.match('/')))});`;
 
 const escHtml=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const faNum=new Intl.NumberFormat('fa-IR');
@@ -102,7 +102,7 @@ main{max-width:620px;margin:auto;padding:8px 10px 18px;display:flex;flex-directi
 .card{display:block;width:100%;text-align:right;font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:linear-gradient(160deg,#182a47,#101f36 60%,#0d1a2e);border:1px solid #26395c;border-radius:26px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--accent,#3b82f6)}
 .card:active{transform:scale(.995)}
-.hero{--accent:#f28c28;padding:20px 16px 16px}.muse{--accent:#3b82f6}.codex{--accent:#22c55e}.others{--accent:#a259ff}
+.hero{--accent:#f28c28;padding:20px 16px 16px}.muse{--accent:#3b82f6}.codex{--accent:#22c55e}.copilot{--accent:#f778ba}.others{--accent:#a259ff}
 .head{display:flex;align-items:center;gap:12px}.icon{flex:0 0 auto;width:58px;height:58px;border-radius:18px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}.icon img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .icon{width:78px;height:78px;border-radius:24px}.titles{min-width:0;flex:1}.titles h2{margin:0;font-size:24px;line-height:1.25}.hero .titles h2{font-size:30px}.sub{color:#a9bcd8;font-size:12px;margin-top:3px;line-height:1.7}
 .badge{flex:0 0 auto;background:#0b1830;border:1px solid #f28c28;color:#ffb15e;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
@@ -130,8 +130,8 @@ function detailHtml(s,extra){
  return '<h2>'+escHtml(s.name)+'</h2><div><b>'+escHtml(s.plan||'')+'</b>'+(s.account?' · '+escHtml(s.account):'')+'</div>'+wins+(s.detail?'<div>'+escHtml(s.detail)+'</div>':'')+(extra||'')+'<div>بررسی: '+escHtml(fmtFa(s.checked_at,'America/New_York'))+'</div><a class="source" target="_blank" rel="noopener" href="'+escHtml(s.source||'#')+'">صفحه واقعی سهمیه ↗</a>';
 }
 function renderHtml(initialData){
- const muse=svc(initialData,'muse'), codex=svc(initialData,'codex');
- const details={muse:detailHtml(muse),codex:detailHtml(codex,'<div><b>اعتبار اضافه:</b> ۰</div>')};
+ const muse=svc(initialData,'muse'), codex=svc(initialData,'codex'), copilot=svc(initialData,'copilot');
+ const details={muse:detailHtml(muse),codex:detailHtml(codex,'<div><b>اعتبار اضافه:</b> ۰</div>'),copilot:detailHtml(copilot)};
  const otherIcons=OTHER_IDS.map(id=>'<span><img src="/icons/'+id+'" alt="'+escHtml(svc(initialData,id).name)+'"></span>').join('');
  return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111f"><title>سهمیه‌ها</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><style>${CARD_CSS}</style></head><body>
 <header><h1>سهمیه‌ها</h1><span class="checked">بررسی ${escHtml(fmtFa(initialData.checked_at,'America/New_York'))}</span></header><main>
@@ -140,6 +140,7 @@ function renderHtml(initialData){
 <span class="tap">همهٔ ۳۵ سهمیهٔ گوگل ←</span></a>
 <button class="card muse" data-detail="muse" aria-label="Muse"><span class="head"><span class="icon"><img src="/icons/muse" alt="Muse"></span><span class="titles"><h2>Muse</h2><span class="sub">${escHtml(muse.plan||'Free')} · ۸۵٪ مصرف شده</span></span></span><span class="bars">${(muse.windows||[]).map(winBar).join('')}</span><span class="tap">جزئیات ←</span></button>
 <button class="card codex" data-detail="codex" aria-label="Codex"><span class="head"><span class="icon"><img src="/icons/codex" alt="Codex"></span><span class="titles"><h2>Codex</h2><span class="sub">${escHtml(codex.plan||'Plus')} · مخزن مشترک ChatGPT + Codex · اعتبار اضافه ۰</span></span></span><span class="bars">${(codex.windows||[]).map(winBar).join('')}</span><span class="tap">جزئیات ←</span></button>
+<button class="card copilot" data-detail="copilot" aria-label="GitHub Copilot"><span class="head"><span class="icon"><img src="/icons/copilot" alt="GitHub Copilot"></span><span class="titles"><h2>GitHub Copilot</h2><span class="sub">${escHtml(copilot.plan||'Free')} · زمان renew نامشخص</span></span></span><span class="bars">${(copilot.windows||[]).slice(0,2).map(winBar).join('')}</span><span class="tap">جزئیات ←</span></button>
 <a class="card others" href="/others" aria-label="سایر سهمیه‌ها"><span class="head"><span class="titles"><h2>سایر</h2><span class="sub">Claude، Lovable، Replit، v0، Figma، Canva، OpenRouter و D1</span></span><span class="badge">۸ سرویس</span></span><span class="other-icons">${otherIcons}</span><span class="tap">همهٔ سایر سهمیه‌ها ←</span></a>
 </main><div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div><script>
 const DETAILS=${JSON.stringify(details).replace(/</g,'\\u003c')};
